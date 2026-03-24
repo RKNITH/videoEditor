@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-studio-bg: #080808;
+  --color-studio-surface: #111111;
+  --color-studio-panel: #161616;
+  --color-studio-border: #252525;
+  --color-studio-accent: #e8ff47;
+  --color-studio-accent-dim: #b8cc2e;
+  --color-studio-text: #f0f0f0;
+  --color-studio-muted: #666666;
+  --color-studio-red: #ff4747;
+  --color-studio-blue: #47b8ff;
+  --color-studio-green: #47ffb8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #080808;
+  color: #f0f0f0;
+  font-family: 'Syne', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e8ff47;
+}
+
+.timeline-track {
+  position: relative;
+  height: 52px;
+  background: #161616;
+  border-radius: 4px;
+  border: 1px solid #252525;
+  overflow: hidden;
+}
+
+.timeline-clip {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 3px;
+  cursor: grab;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+
+.timeline-clip:active {
+  cursor: grabbing;
+}
+
+.clip-video {
+  background: linear-gradient(135deg, #1a3a4a, #0d2233);
+  border: 1px solid #47b8ff44;
+  color: #47b8ff;
+}
+
+.clip-audio {
+  background: linear-gradient(135deg, #1a4a2a, #0d2218);
+  border: 1px solid #47ffb844;
+  color: #47ffb8;
+}
+
+.clip-image {
+  background: linear-gradient(135deg, #3a3a1a, #23230d);
+  border: 1px solid #e8ff4744;
+  color: #e8ff47;
+}
+
+.clip-music {
+  background: linear-gradient(135deg, #3a1a3a, #230d23);
+  border: 1px solid #ff47ff44;
+  color: #ff47ff;
+}
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e8ff47;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.playhead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  background: #e8ff47;
+  clip-path: polygon(50% 0%, 0% 40%, 100% 40%);
+}
+
+.waveform-bar {
+  display: inline-block;
+  width: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  opacity: 0.7;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px #e8ff4740;
+  }
+
+  50% {
+    box-shadow: 0 0 20px #e8ff4780;
+  }
+}
+
+.render-active {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.preview-scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.03) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.drop-zone-active {
+  border-color: #e8ff47 !important;
+  background: #e8ff4708 !important;
+  box-shadow: 0 0 30px #e8ff4720, inset 0 0 30px #e8ff4710;
+}
+
+/* Responsive helpers */
+@media (max-width: 768px) {
+  .timeline-clip {
+    font-size: 9px;
+    padding: 0 4px;
+  }
+
+  .filter-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-track {
+  background: #252525;
+  height: 3px;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e8ff47;
+  margin-top: -5.5px;
+  box-shadow: 0 0 8px #e8ff4780;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  border: 1px solid #252525;
+  background: #161616;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filter-btn:hover {
+  border-color: #e8ff4766;
+  color: #e8ff47;
+  background: #e8ff4710;
+}
+
+.filter-btn.active {
+  border-color: #e8ff47;
+  color: #e8ff47;
+  background: #e8ff4720;
+}
